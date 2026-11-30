@@ -80,7 +80,7 @@
             <h3>AI Discharge Summary Assistant</h3>
             <span class="status status-live">Live</span>
           </div>
-          <p>Bedrock-powered draft generator that turns messy ward-round notes into a clinician discharge summary, a GP letter, and a plain-English patient version. Cognito-protected behind an async <code>202 + poll</code> API (so generation isn't bound by the 30s gateway timeout), with a hash-only, KMS-encrypted DynamoDB audit log streamed to an S3 Object Lock (WORM) ledger for tamper-evidence. Served as a private-S3 SPA through CloudFront on a custom domain, and watched by a nightly synthetic-traffic canary wired to CloudWatch alarms. Inference and data stay UK-only (eu-west-2); all data is synthetic.</p>
+          <p>Bedrock-powered draft generator that turns messy ward-round notes into a clinician discharge summary, a GP letter, and a plain-English patient version. Cognito-protected behind an async <code>202 + poll</code> API (so generation isn't bound by the 30s gateway timeout), with a hash-only, KMS-encrypted DynamoDB audit log streamed to an S3 Object Lock (WORM) ledger for tamper-evidence. Served as a private-S3 SPA through CloudFront on a custom domain, and exercised nightly by a synthetic-traffic canary wired to CloudWatch alarms (known issue: the alarm emails aren't currently delivered, recorded as <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener">HAZ-14</a> in the hazard log, fix planned). Inference and data stay UK-only (eu-west-2); all data is synthetic.</p>
           <ul class="badges" aria-label="Tech stack">
             <li>Bedrock</li>
             <li>Lambda</li>
