@@ -80,7 +80,7 @@
             <h3>AI Discharge Summary Assistant</h3>
             <span class="status status-live">Live</span>
           </div>
-          <p>Bedrock-powered draft generator that turns messy ward-round notes into a clinician discharge summary, a GP letter, and a plain-English patient version. Cognito-protected behind an async <code>202 + poll</code> API (so generation isn't bound by the 30s gateway timeout), with a hash-only, KMS-encrypted DynamoDB audit log streamed to an S3 Object Lock (WORM) ledger for tamper-evidence. Served as a private-S3 SPA through CloudFront on a custom domain, and exercised nightly by a synthetic-traffic canary wired to CloudWatch alarms (known issue: the alarm emails aren't currently delivered, recorded as <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener">HAZ-14</a> in the hazard log, fix planned). Inference and data stay UK-only (eu-west-2); all data is synthetic.</p>
+          <p>Bedrock-powered draft generator that turns messy ward-round notes into a clinician discharge summary, a GP letter, and a plain-English patient version. Cognito-protected behind an async <code>202 + poll</code> API (so generation isn't bound by the 30s gateway timeout), with a hash-only, KMS-encrypted DynamoDB audit log streamed to an S3 Object Lock (WORM) ledger for tamper-evidence. Served as a private-S3 SPA through CloudFront on a custom domain, and exercised nightly by a synthetic-traffic canary wired to CloudWatch alarms (the alarm emails weren't delivered until 17 December 2026; the fault and fix are recorded under <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener">HAZ-14</a> in the hazard log). Inference and data stay UK-only (eu-west-2); all data is synthetic.</p>
           <ul class="badges" aria-label="Tech stack">
             <li>Bedrock</li>
             <li>Lambda</li>
@@ -237,7 +237,7 @@
       </header>
       <div class="about-content">
         <p>
-          I'm a medical doctor (MBBS 2019, <a href="https://www.sgul.ac.uk" target="_blank" rel="noopener noreferrer">St George's, University of London</a>), based in Nottinghamshire, working as a locum while building toward a cloud engineering career.
+          I'm a medical doctor (MBBS 2019, <a href="https://www.sgul.ac.uk" target="_blank" rel="noopener noreferrer">St George's, University of London</a>), based in Derbyshire, working as a locum while building toward a cloud engineering career.
         </p>
         <p>
           I started teaching myself to code in December 2024 via the Codecademy full-stack career path. JavaScript games led to a portfolio site, which led to a deployed Spring Boot full-stack app. In 2026 I pivoted to cloud &mdash; AWS infrastructure with a deliberate healthcare focus &mdash; and in August 2026 became an AWS Certified Solutions Architect &ndash; Associate.
