@@ -1,16 +1,3 @@
-// Dynamic greeting based on local time
-(function setGreeting() {
-  const el = document.getElementById('dynamic-greeting');
-  if (!el) return;
-  const hour = new Date().getHours();
-  let greeting;
-  if (hour < 5)       greeting = 'Up late.';
-  else if (hour < 12) greeting = 'Good morning.';
-  else if (hour < 18) greeting = 'Good afternoon.';
-  else                greeting = 'Good evening.';
-  el.textContent = greeting;
-})();
-
 // Update footer year automatically
 (function setYear() {
   const el = document.getElementById('year');
@@ -53,7 +40,7 @@
         link.classList.add('active');
       }
     });
-  }, { threshold: 0.4 });
+  }, { rootMargin: '-45% 0px -54% 0px' }); // the section crossing the middle of the screen, however tall it is
 
   sections.forEach(s => io.observe(s));
 })();
@@ -68,11 +55,10 @@
     if (!link) return;
     const href = link.getAttribute('href') || '';
 
-    // Project links inside a card
-    const cardLink = link.closest('.card-links');
-    if (cardLink) {
-      const card = link.closest('.card');
-      const project = card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Unknown';
+    // Any link inside a project card
+    const card = link.closest('.card');
+    if (card) {
+      const project = card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Unknown';
       gtag('event', 'project_link_click', {
         project_name: project,
         link_type: clean(link.textContent),
@@ -85,7 +71,7 @@
     let method = null;
     if (href.startsWith('mailto:')) method = 'email';
     else if (href.includes('linkedin.com')) method = 'linkedin';
-    else if (href.includes('github.com')) method = 'github';
+    else if (/github\.com\/shinatxo\/?$/.test(href)) method = 'github'; // the profile, not a file in a repo
     if (method) {
       gtag('event', 'contact_click', { method: method, link_url: href });
     }
