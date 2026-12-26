@@ -13,19 +13,19 @@
     gtag('config', 'G-8VZTVNCCD4');
   </script>
 
-  <title>Shina Oguntoye — From Medicine to Cloud</title>
-  <meta name="description" content="Medical doctor turned cloud engineer. AWS Certified Solutions Architect – Associate. AWS infrastructure portfolio with a healthcare focus." />
+  <title>Shina Oguntoye: clinical AI safety and engineering</title>
+  <meta name="description" content="Practising doctor and AWS Certified Solutions Architect – Associate. I test whether clinical AI is safe enough to use, and publish the evidence." />
   <meta name="theme-color" content="#0d1117" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shinaoguntoye.dev" />
-  <meta property="og:title" content="Shina Oguntoye — From Medicine to Cloud" />
-  <meta property="og:description" content="Medical doctor turned cloud engineer. AWS Certified Solutions Architect – Associate. AWS infrastructure portfolio with a healthcare focus." />
+  <meta property="og:title" content="Shina Oguntoye: clinical AI safety and engineering" />
+  <meta property="og:description" content="Practising doctor and AWS Certified Solutions Architect – Associate. I test whether clinical AI is safe enough to use, and publish the evidence." />
   <meta property="og:image" content="https://shinaoguntoye.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Shina Oguntoye, MBBS — From Medicine to Cloud. AWS Certified Solutions Architect – Associate." />
+  <meta property="og:image:alt" content="Shina Oguntoye, MBBS. I test whether clinical AI is safe enough to use. Practising doctor and AWS Certified Solutions Architect – Associate." />
   <meta name="twitter:card" content="summary_large_image" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,8 +40,8 @@
     <nav class="nav" aria-label="Primary">
       <a href="#home" class="brand">Shina Oguntoye</a>
       <ul class="nav-links">
-        <li><a href="#cloud">Cloud</a></li>
-        <li><a href="#fullstack">Full-stack</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#more-work">Other work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -52,67 +52,135 @@
 
     <!-- Hero -->
     <section id="home" class="hero" aria-label="Introduction">
-      <p class="kicker" id="dynamic-greeting">Hello.</p>
-      <h1>From <span class="accent">Medicine</span> to <span class="accent">Cloud</span>.</h1>
+      <p class="kicker">Clinical AI safety and engineering</p>
+      <h1>I test whether clinical AI is <span class="accent">safe enough to use</span>.</h1>
       <p class="lede">
-        Doctor by training (MBBS 2019, St George's, London), self-taught engineer since 2024.
-        I build AWS infrastructure for healthcare-flavoured problems &mdash; the kind I used to see firsthand on the ward.
-        AWS Certified Solutions Architect &ndash; Associate.
+        I'm a practising doctor and an AWS Certified Solutions <span class="nowrap">Architect &ndash; Associate</span>.
+        I build clinical AI, look for the ways it fails, and put together the evidence for releasing it or holding it back.
+        On my own project, the answer so far is to hold it back.
       </p>
       <div class="hero-actions">
-        <a href="#cloud" class="btn btn-primary">See cloud projects</a>
-        <a href="https://github.com/shinatxo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub →</a>
+        <a href="#project" class="btn btn-primary">See the project</a>
+        <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-CASE.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Read the safety case</a>
       </div>
     </section>
 
-    <!-- Cloud Projects -->
-    <section id="cloud" class="section" aria-label="Cloud Projects">
+    <!-- Flagship: AI Discharge Summary Assistant -->
+    <section id="project" class="section flagship" aria-labelledby="project-title">
       <header class="section-head">
-        <h2>Cloud projects</h2>
-        <p class="section-sub">AWS infrastructure builds. The current focus.</p>
+        <h2 id="project-title">AI Discharge Summary Assistant</h2>
+        <p class="section-sub">
+          It drafts a discharge summary, a GP letter and a plain-English patient version from ward-round notes.
+          I built it on AWS, then worked through the safety evidence a hospital trust would ask a supplier for: what could go wrong, what stops it, and whether that's enough.
+          So far it isn't, so clinical use is withheld.
+        </p>
       </header>
+
+      <p class="notice">Synthetic data only. Not a medical device. Not for use in clinical care.</p>
 
       <div class="project-grid">
 
-        <!-- AI Discharge Summary Assistant (Tier-1 flagship) -->
-        <article class="card featured">
+        <!-- What is deployed -->
+        <article class="card">
           <div class="card-head">
-            <h3>AI Discharge Summary Assistant</h3>
-            <span class="status status-live">Live</span>
+            <h3>Running now (v1)</h3>
+            <span class="status status-live">Live demo</span>
           </div>
-          <p>Bedrock-powered draft generator that turns messy ward-round notes into a clinician discharge summary, a GP letter, and a plain-English patient version. Cognito-protected behind an async <code>202 + poll</code> API (so generation isn't bound by the 30s gateway timeout), with a hash-only, KMS-encrypted DynamoDB audit log streamed to an S3 Object Lock (WORM) ledger for tamper-evidence. Served as a private-S3 SPA through CloudFront on a custom domain, and exercised nightly by a synthetic-traffic canary wired to CloudWatch alarms (the alarm emails weren't delivered until 17 December 2026; the fault and fix are recorded under <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener">HAZ-14</a> in the hazard log). Inference and data stay UK-only (eu-west-2); all data is synthetic.</p>
+          <ul class="points">
+            <li>A serverless app on AWS, behind a sign-in. Code changes are tested before they deploy, and invented cases run through it every night.</li>
+            <li>Its 18 invented test cases were scored across several versions. The full set hasn't been scored on the one that's live. The <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a> gives the earlier results and their limits.</li>
+            <li><strong>Two safety incidents are open.</strong> On one invented case, it stated something the notes didn't support, and the GP letter acted on it. It also turned an old dose into a restart instruction. No patient was exposed. Both are in the <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-INCIDENT-LOG.md" target="_blank" rel="noopener noreferrer">incident log</a>.</li>
+            <li>Its alarm emails weren't delivered until 17 December 2026. The fault and fix are in the <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener noreferrer">hazard log</a>, under <span class="nowrap">HAZ-14</span>.</li>
+          </ul>
           <ul class="badges" aria-label="Tech stack">
             <li>Bedrock</li>
             <li>Lambda</li>
+            <li>API Gateway</li>
             <li>Cognito</li>
             <li>DynamoDB</li>
             <li>KMS</li>
             <li>S3 Object Lock</li>
             <li>CloudFront</li>
-            <li>Route 53</li>
-            <li>ACM</li>
             <li>CloudWatch</li>
+            <li>CloudFormation</li>
           </ul>
           <div class="card-links">
-            <a href="https://discharge.shinaoguntoye.dev" target="_blank" rel="noopener noreferrer">Live →</a>
-            <a href="https://github.com/shinatxo/ai-discharge-summary" target="_blank" rel="noopener noreferrer">GitHub →</a>
-            <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">Model card →</a>
+            <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/demo.gif" target="_blank" rel="noopener noreferrer">Watch the demo →</a>
+            <a href="https://github.com/shinatxo/ai-discharge-summary" target="_blank" rel="noopener noreferrer">Code →</a>
+            <a href="https://discharge.shinaoguntoye.dev" target="_blank" rel="noopener noreferrer">App (sign-in only) →</a>
           </div>
         </article>
 
+        <!-- What is built but not deployed. The first sentence is CSO decision 80, word for word. -->
+        <article class="card">
+          <div class="card-head">
+            <h3>Next version (v2.1)</h3>
+            <span class="status status-previous">Not live</span>
+          </div>
+          <p>v2.1 is a non-live, synthetic-data demonstration with the clinician review gate implemented, the CI release gate outstanding and all known limitations disclosed.</p>
+          <ul class="points">
+            <li><strong>Built and tested:</strong> an 11-step <a href="https://github.com/shinatxo/ai-discharge-summary/blob/bb856b0/src/generate/pipeline/orchestrate.py" target="_blank" rel="noopener noreferrer">pipeline</a> that releases nothing if a step fails, and a <a href="https://github.com/shinatxo/ai-discharge-summary/blob/bb856b0/docs/adr/ADR-013-review-gate.md" target="_blank" rel="noopener noreferrer">review screen</a>. The app offers copy, download or print only after a clinician has decided on the medicines, the safety advice and all three documents. It's there because a busy doctor could use a draft without checking it (<span class="nowrap">HAZ-04</span>).</li>
+            <li><strong>Not done:</strong> an automated evaluation that can block a release, the full integrated checks, and review by an independent clinician. Its release is on hold.</li>
+            <li><strong>One incident is open:</strong> testing found faults in the review screen (<span class="nowrap">INC-2026-003</span>). None of that code is live.</li>
+          </ul>
+          <details class="gaps">
+            <summary>What v2.1 doesn't do yet</summary>
+            <p>These are the known gaps a user could meet:</p>
+            <ul>
+              <li>A document can be approved with a medicines list that's incomplete, or missing a dose, route or frequency.</li>
+              <li>If a correction to a document or its safety advice is interrupted and then dismissed, the earlier approval still counts.</li>
+              <li>An interrupted medicines change is lost, with no copy kept, and the app doesn't always ask for the medicines to be checked again.</li>
+              <li>A finished review can still be released after a correction is made in a new generation.</li>
+              <li>A fact supported only by a line flagged as an instruction prints without a mark.</li>
+              <li>Nothing warns about conflicting deadlines between the summary and the GP letter, or about an action missed when the notes are first read.</li>
+              <li>If the final request gets no clear reply, the review becomes read-only. Reloading the page clears it from the screen, though the server may have saved the decision.</li>
+              <li>The patient version missed its quality bar. It's marked as a draft until a clinician approves it.</li>
+            </ul>
+          </details>
+        </article>
+
+        <!-- Evidence -->
+        <article id="evidence" class="card featured">
+          <h3>The evidence</h3>
+          <p>These documents are public, including findings that count against the tool.</p>
+          <ul class="evidence">
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-CASE.md" target="_blank" rel="noopener noreferrer"><strong>Safety case</strong><span>Safe as a synthetic-data demonstration. Not released for clinical use.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener noreferrer"><strong>Hazard log</strong><span>24 hazards. 19 are open, and two are still rated unacceptable.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-INCIDENT-LOG.md" target="_blank" rel="noopener noreferrer"><strong>Incident log</strong><span>What failed, how it was found, and what's still open.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS2b-DTAC-EVIDENCE-MAP.md" target="_blank" rel="noopener noreferrer"><strong>DTAC 2.0 map</strong><span>The tool wouldn't pass today. The map says why.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS3-DPIA.md" target="_blank" rel="noopener noreferrer"><strong>DPIA (draft)</strong><span>Data protection risks, on NHS England's template.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer"><strong>Model card</strong><span>Intended use, test results and limits.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-RELEASE-LOG.md" target="_blank" rel="noopener noreferrer"><strong>Release log</strong><span>Every deploy since 27 September 2026, and what it changed.</span></a></li>
+            <li><a href="https://github.com/shinatxo/ai-discharge-summary#architecture" target="_blank" rel="noopener noreferrer"><strong>Architecture</strong><span>How the AWS services fit together, and why.</span></a></li>
+          </ul>
+        </article>
+
+      </div>
+
+      <p class="section-note"><strong>How I work:</strong> I use AI coding tools. Claude Code builds and Codex reviews. The architecture, the safety rulings and the decision to merge are mine.</p>
+    </section>
+
+    <!-- Other work -->
+    <section id="more-work" class="section" aria-labelledby="more-work-title">
+      <header class="section-head">
+        <h2 id="more-work-title">Other engineering work</h2>
+        <p class="section-sub">Smaller builds, on AWS and in code.</p>
+      </header>
+
+      <div class="project-grid">
+
         <!-- Portfolio Site on AWS -->
-        <article class="card featured">
+        <article class="card">
           <div class="card-head">
             <h3>Portfolio Site on AWS</h3>
             <span class="status status-live">Live</span>
           </div>
-          <p>This site. A private S3 bucket fronted by CloudFront with Origin Access Control, TLS via ACM, Route 53 alias records for both apex and <code>www</code>, and least-privilege IAM throughout. Auto-deploys from <code>main</code> via GitHub Actions using OIDC federation &mdash; no long-lived AWS keys anywhere. Ships with a STRIDE threat model and IAM Access Analyzer evidence.</p>
+          <p>This site. A private S3 bucket behind CloudFront with Origin Access Control, TLS from ACM and DNS in Route 53. It deploys from <code>main</code> through GitHub Actions with OIDC, so the deploy needs no stored AWS keys. It ships with a STRIDE threat model and IAM Access Analyzer evidence.</p>
           <ul class="badges" aria-label="Tech stack">
             <li>S3</li>
             <li>CloudFront</li>
             <li>Route 53</li>
             <li>ACM</li>
-            <li>OAC</li>
             <li>IAM</li>
             <li>AWS WAF</li>
             <li>GitHub Actions OIDC</li>
@@ -123,154 +191,74 @@
           </div>
         </article>
 
-        <!-- Placeholder: Tier 1 #1 -->
-        <article class="card placeholder">
-          <div class="card-head">
-            <h3>NHS Ops Intelligence Dashboard</h3>
-            <span class="status status-coming">Coming soon</span>
-          </div>
-          <p>Synthetic NHS operational data generated on schedule via Lambda + EventBridge, written to S3, queried with Athena, visualised in QuickSight. End-to-end serverless analytics for a real healthcare problem.</p>
-          <ul class="badges" aria-label="Planned stack">
-            <li>Lambda</li>
-            <li>EventBridge</li>
-            <li>S3</li>
-            <li>Athena</li>
-            <li>QuickSight</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Full-stack Projects -->
-    <section id="fullstack" class="section" aria-label="Full-stack Projects">
-      <header class="section-head">
-        <h2>Full-stack projects</h2>
-        <p class="section-sub">Where I started. Built while learning to code from scratch in 2024–2025.</p>
-      </header>
-
-      <div class="project-grid">
-
-        <!-- To-Do List App -->
+        <!-- Task Manager -->
         <article class="card">
           <div class="card-head">
             <h3>Task Manager API</h3>
-            <span class="status status-live">Live</span>
+            <span class="status status-previous">2025</span>
           </div>
-          <p>Full-stack task management system. Java 17 + Spring Boot 3 with Spring Security for auth, MongoDB Atlas for persistence, RESTful API tested with Postman. Deployed on Render with environment-based configuration following OWASP Top 10 practices.</p>
+          <p>My first full-stack build: a task manager in Java 17 and Spring Boot 3, with MongoDB for storage and a REST API. Packaged with Docker.</p>
           <ul class="badges" aria-label="Tech stack">
             <li>Java 17</li>
             <li>Spring Boot</li>
-            <li>Spring Security</li>
             <li>MongoDB</li>
             <li>Docker</li>
-            <li>Render</li>
           </ul>
           <div class="card-links">
-            <a href="https://to-do-list-app-1-y3ji.onrender.com" target="_blank" rel="noopener noreferrer">Live API →</a>
             <a href="https://github.com/shinatxo/to-do-list-app" target="_blank" rel="noopener noreferrer">GitHub →</a>
           </div>
         </article>
 
-        <!-- Old portfolio website -->
-        <article class="card">
-          <div class="card-head">
-            <h3>My first portfolio</h3>
-            <span class="status status-previous">Previous</span>
-          </div>
-          <p>The site this one replaces &mdash; hand-built in HTML, CSS, and vanilla JavaScript while learning full-stack from scratch. Dark theme, smooth scroll, responsive layout, floating nav. The starting point of the journey to where I am now.</p>
-          <ul class="badges" aria-label="Tech stack">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>GitHub Pages</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://shinatxo.github.io/portfolio-website/" target="_blank" rel="noopener noreferrer">Live →</a>
-            <a href="https://github.com/shinatxo/portfolio-website" target="_blank" rel="noopener noreferrer">GitHub →</a>
-          </div>
-        </article>
-
-        <!-- Rock Paper Scissors -->
-        <article class="card">
-          <div class="card-head">
-            <h3>Rock, Paper, Scissors</h3>
-            <span class="status status-live">Live</span>
-          </div>
-          <p>One of my earliest JavaScript projects. Browser-based game with clean UI and simple game logic. Built during my first month learning to code (Codecademy, Dec 2024).</p>
-          <ul class="badges" aria-label="Tech stack">
-            <li>JavaScript</li>
-            <li>HTML</li>
-            <li>CSS</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://shinatxo.github.io/rock-paper-scissors/" target="_blank" rel="noopener noreferrer">Live →</a>
-            <a href="https://github.com/shinatxo/rock-paper-scissors" target="_blank" rel="noopener noreferrer">GitHub →</a>
-          </div>
-        </article>
-
-        <!-- Mixed Messages -->
-        <article class="card">
-          <div class="card-head">
-            <h3>Mixed Messages</h3>
-            <span class="status status-live">Live</span>
-          </div>
-          <p>Random motivational-message generator. Refresh, get a new message. Built to learn JavaScript randomness, arrays, and DOM manipulation early in the Codecademy career path.</p>
-          <ul class="badges" aria-label="Tech stack">
-            <li>JavaScript</li>
-            <li>HTML</li>
-            <li>CSS</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://shinatxo.github.io/Mixed-Messages/" target="_blank" rel="noopener noreferrer">Live →</a>
-            <a href="https://github.com/shinatxo/mixed-messages" target="_blank" rel="noopener noreferrer">GitHub →</a>
-          </div>
-        </article>
-
       </div>
+
+      <p class="section-note">My earlier learning projects are on <a href="https://github.com/shinatxo" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     </section>
 
     <!-- About -->
-    <section id="about" class="section about" aria-label="About">
+    <section id="about" class="section about" aria-labelledby="about-title">
       <header class="section-head">
-        <h2>About</h2>
+        <h2 id="about-title">About</h2>
       </header>
       <div class="about-content">
         <p>
-          I'm a medical doctor (MBBS 2019, <a href="https://www.sgul.ac.uk" target="_blank" rel="noopener noreferrer">St George's, University of London</a>), based in Derbyshire, working as a locum while building toward a cloud engineering career.
+          What goes wrong around me on the ward often isn't the medicine. It's information: a discharge summary written at the end of a shift, or a drug lost between two systems.
         </p>
         <p>
-          I started teaching myself to code in December 2024 via the Codecademy full-stack career path. JavaScript games led to a portfolio site, which led to a deployed Spring Boot full-stack app. In 2026 I pivoted to cloud &mdash; AWS infrastructure with a deliberate healthcare focus &mdash; and in August 2026 became an AWS Certified Solutions Architect &ndash; Associate.
+          I qualified from <a href="https://www.sgul.ac.uk" target="_blank" rel="noopener noreferrer">St George's, University of London</a> in 2019 and still work hospital shifts as a locum doctor. I started teaching myself to code in December 2024, moved to AWS, and passed the Solutions <span class="nowrap">Architect &ndash; Associate</span> exam in August 2026.
         </p>
         <p>
-          The combination is the point. Clinical context informs the architecture decisions; rigorous engineering raises the bar on the clinical problems. The projects above are stepping stones; the projects under <em>Coming soon</em> are where it actually gets interesting.
+          My focus now is clinical AI safety: testing these systems, working out how they could cause harm, and turning that into controls you can check. I've completed NHS England's Digital Clinical Safety Essentials and Intermediate training, and I'm booked on the Clinical Safety Officer practitioner course in March 2027. I'm based in Derbyshire.
         </p>
         <div class="skills-grid">
           <div>
-            <h4>Cloud</h4>
-            <p>AWS (S3, CloudFront, Route 53, IAM, ACM, WAF, Lambda, DynamoDB), GitHub Actions OIDC, Terraform (learning)</p>
+            <h3>Clinical safety</h3>
+            <p>DCB0129 hazard logs and safety cases, DPIA, DTAC 2.0, AI evaluation, incident review</p>
           </div>
           <div>
-            <h4>Backend</h4>
-            <p>Java, Spring Boot, MongoDB, Node.js, Python, REST API design, Spring Security</p>
+            <h3>Cloud</h3>
+            <p>AWS (Lambda, API Gateway, Bedrock, Cognito, DynamoDB, S3, CloudFront, KMS, IAM, WAF), CloudFormation, GitHub Actions OIDC, Terraform (learning)</p>
           </div>
           <div>
-            <h4>Frontend &amp; tools</h4>
-            <p>HTML, CSS, JavaScript, Git, Docker, Postman, Markdown</p>
+            <h3>Code</h3>
+            <p>Python, TypeScript, React, Java, Spring Boot, MongoDB, Docker, Git</p>
           </div>
-          <div style="grid-column: 1 / -1">
-            <h4>Certifications</h4>
-            <p>AWS Certified Solutions Architect &ndash; Associate (2026) &nbsp;&middot;&nbsp; AWS Certified Cloud Practitioner (2026)</p>
+          <div class="wide">
+            <h3>Certifications and training</h3>
+            <ul>
+              <li>AWS Certified Solutions Architect &ndash; Associate (2026)</li>
+              <li>AWS Certified Cloud Practitioner (2026)</li>
+              <li>NHS England Digital Clinical Safety: Essentials and Intermediate (2026)</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section contact" aria-label="Contact">
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
       <header class="section-head">
-        <h2>Get in touch</h2>
-        <p class="section-sub">Open to cloud-engineering opportunities, healthcare-tech collaborations, and good conversations.</p>
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="section-sub">I'm open to work in clinical AI safety, evaluation, assurance and deployment.</p>
       </header>
       <ul class="contact-list">
         <li>

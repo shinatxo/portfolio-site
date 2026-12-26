@@ -1,16 +1,3 @@
-// Dynamic greeting based on local time
-(function setGreeting() {
-  const el = document.getElementById('dynamic-greeting');
-  if (!el) return;
-  const hour = new Date().getHours();
-  let greeting;
-  if (hour < 5)       greeting = 'Up late.';
-  else if (hour < 12) greeting = 'Good morning.';
-  else if (hour < 18) greeting = 'Good afternoon.';
-  else                greeting = 'Good evening.';
-  el.textContent = greeting;
-})();
-
 // Update footer year automatically
 (function setYear() {
   const el = document.getElementById('year');
@@ -36,26 +23,25 @@
   targets.forEach(t => io.observe(t));
 })();
 
-// Scrollspy: highlight the nav link for the currently-visible section
+// Scrollspy: highlight the menu link for the section in the middle of the screen
 (function scrollspy() {
   const sections = document.querySelectorAll('main section[id]');
   const links = document.querySelectorAll('.nav-links a[href^="#"]');
-  if (!('IntersectionObserver' in window) || sections.length === 0 || links.length === 0) return;
+  if (sections.length === 0 || links.length === 0) return;
 
-  const linkFor = (id) => Array.from(links).find(a => a.getAttribute('href') === `#${id}`);
+  const update = () => {
+    let current = sections[0];
+    sections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) current = s; });
+    // The last section can be too short to reach the middle: at the end of the page, it is the one.
+    const atEnd = window.scrollY > 0
+      && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd) current = sections[sections.length - 1];
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current.id}`));
+  };
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = linkFor(entry.target.id);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(a => a.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(s => io.observe(s));
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 
 // GA4: track project link + contact clicks
@@ -68,14 +54,13 @@
     if (!link) return;
     const href = link.getAttribute('href') || '';
 
-    // Project links inside a card
-    const cardLink = link.closest('.card-links');
-    if (cardLink) {
-      const card = link.closest('.card');
-      const project = card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Unknown';
+    // Any link inside a project card
+    const card = link.closest('.card');
+    if (card) {
+      const project = card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Unknown';
       gtag('event', 'project_link_click', {
         project_name: project,
-        link_type: clean(link.textContent),
+        link_type: clean((link.querySelector('strong') || link).textContent),
         link_url: href
       });
       return;
@@ -85,7 +70,7 @@
     let method = null;
     if (href.startsWith('mailto:')) method = 'email';
     else if (href.includes('linkedin.com')) method = 'linkedin';
-    else if (href.includes('github.com')) method = 'github';
+    else if (/github\.com\/shinatxo\/?$/.test(href)) method = 'github'; // the profile, not a file in a repo
     if (method) {
       gtag('event', 'contact_click', { method: method, link_url: href });
     }
