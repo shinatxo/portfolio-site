@@ -22,7 +22,7 @@
   --green-bg: rgba(63, 185, 80, 0.12);
   --amber: #d29922;
   --amber-bg: rgba(210, 153, 34, 0.12);
-  --grey: #8b949e;
+  --grey: #9da7b1;
   --grey-bg: rgba(139, 148, 158, 0.12);
 
   /* Type */
@@ -44,7 +44,7 @@
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; } /* keeps headings clear of the fixed menu */
 body, h1, h2, h3, h4, p, ul, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
@@ -565,5 +565,6 @@ body {
 }
 
 @media (max-width: 480px) {
+  html { scroll-padding-top: 3rem; } /* the menu is two lines tall here */
   .nav { flex-direction: column; align-items: flex-start; gap: 0.4rem; padding-block: 0.75rem; }
 }

@@ -88,7 +88,7 @@
           </div>
           <ul class="points">
             <li>A serverless app on AWS, behind a sign-in. Code changes are tested before they deploy, and invented cases run through it every night.</li>
-            <li>Tested on 18 invented scenarios. The <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a> gives the results and their limits.</li>
+            <li>Its 18 invented test cases were scored across several versions. The full set hasn't been scored on the one that's live. The <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a> gives the earlier results and their limits.</li>
             <li><strong>Two safety incidents are open.</strong> On one invented case, it stated something the notes didn't support, and the GP letter acted on it. It also turned an old dose into a restart instruction. No patient was exposed. Both are in the <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-INCIDENT-LOG.md" target="_blank" rel="noopener noreferrer">incident log</a>.</li>
             <li>Its alarm emails weren't delivered until 17 December 2026. The fault and fix are in the <a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener noreferrer">hazard log</a>, under <span class="nowrap">HAZ-14</span>.</li>
           </ul>
@@ -120,7 +120,7 @@
           <p>v2.1 is a non-live, synthetic-data demonstration with the clinician review gate implemented, the CI release gate outstanding and all known limitations disclosed.</p>
           <ul class="points">
             <li><strong>Built and tested:</strong> an 11-step <a href="https://github.com/shinatxo/ai-discharge-summary/blob/bb856b0/src/generate/pipeline/orchestrate.py" target="_blank" rel="noopener noreferrer">pipeline</a> that releases nothing if a step fails, and a <a href="https://github.com/shinatxo/ai-discharge-summary/blob/bb856b0/docs/adr/ADR-013-review-gate.md" target="_blank" rel="noopener noreferrer">review screen</a>. The app offers copy, download or print only after a clinician has decided on the medicines, the safety advice and all three documents. It's there because a busy doctor could use a draft without checking it (<span class="nowrap">HAZ-04</span>).</li>
-            <li><strong>Not done:</strong> an evaluation that has to pass before every release, the full integrated checks, and review by an independent clinician. Its release is on hold.</li>
+            <li><strong>Not done:</strong> an automated evaluation that can block a release, the full integrated checks, and review by an independent clinician. Its release is on hold.</li>
             <li><strong>One incident is open:</strong> testing found faults in the review screen (<span class="nowrap">INC-2026-003</span>). None of that code is live.</li>
           </ul>
           <details class="gaps">
@@ -128,13 +128,13 @@
             <p>These are the known gaps a user could meet:</p>
             <ul>
               <li>A document can be approved with a medicines list that's incomplete, or missing a dose, route or frequency.</li>
-              <li>If a correction to a document or its safety advice is interrupted, the earlier approval still counts.</li>
-              <li>A medicines change that's lost leaves no copy, and nothing holds the documents back.</li>
+              <li>If a correction to a document or its safety advice is interrupted and then dismissed, the earlier approval still counts.</li>
+              <li>An interrupted medicines change is lost, with no copy kept, and the app doesn't always ask for the medicines to be checked again.</li>
               <li>A finished review can still be released after a correction is made in a new generation.</li>
               <li>A fact supported only by a line flagged as an instruction prints without a mark.</li>
               <li>Nothing warns about conflicting deadlines between the summary and the GP letter, or about an action missed when the notes are first read.</li>
-              <li>If the final request gets no clear reply, the review becomes read-only, and a reload loses it.</li>
-              <li>The patient version missed its quality bar, so it stays marked as a draft.</li>
+              <li>If the final request gets no clear reply, the review becomes read-only. Reloading the page clears it from the screen, though the server may have saved the decision.</li>
+              <li>The patient version missed its quality bar. It's marked as a draft until a clinician approves it.</li>
             </ul>
           </details>
         </article>
@@ -142,7 +142,7 @@
         <!-- Evidence -->
         <article id="evidence" class="card featured">
           <h3>The evidence</h3>
-          <p>All of it is public, including the parts that count against the tool.</p>
+          <p>These documents are public, including findings that count against the tool.</p>
           <ul class="evidence">
             <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-SAFETY-CASE.md" target="_blank" rel="noopener noreferrer"><strong>Safety case</strong><span>Safe as a synthetic-data demonstration. Not released for clinical use.</span></a></li>
             <li><a href="https://github.com/shinatxo/ai-discharge-summary/blob/main/docs/WS4-HAZARD-LOG.md" target="_blank" rel="noopener noreferrer"><strong>Hazard log</strong><span>24 hazards. 19 are open, and two are still rated unacceptable.</span></a></li>
@@ -197,11 +197,10 @@
             <h3>Task Manager API</h3>
             <span class="status status-previous">2025</span>
           </div>
-          <p>My first full-stack build: a task manager in Java 17 and Spring Boot 3, with Spring Security for sign-in, MongoDB for storage and a REST API. Packaged with Docker.</p>
+          <p>My first full-stack build: a task manager in Java 17 and Spring Boot 3, with MongoDB for storage and a REST API. Packaged with Docker.</p>
           <ul class="badges" aria-label="Tech stack">
             <li>Java 17</li>
             <li>Spring Boot</li>
-            <li>Spring Security</li>
             <li>MongoDB</li>
             <li>Docker</li>
           </ul>
